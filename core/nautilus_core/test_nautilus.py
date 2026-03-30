@@ -197,7 +197,7 @@ async def test_data_engine():
         # Make sure to stop engine
         try:
             await engine.stop()
-        except:
+        except Exception:
             pass
         
         return False

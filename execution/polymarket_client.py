@@ -68,10 +68,20 @@ class PolymarketClient:
             return
         
         # Validate credentials
+        missing = []
         if not self.private_key:
-            logger.error("POLYMARKET_PK not found in environment")
+            missing.append("POLYMARKET_PK")
         if not self.api_key:
-            logger.error("POLYMARKET_API_KEY not found in environment")
+            missing.append("POLYMARKET_API_KEY")
+        if not self.api_secret:
+            missing.append("POLYMARKET_API_SECRET")
+        if not self.api_passphrase:
+            missing.append("POLYMARKET_PASSPHRASE")
+        if missing:
+            raise ValueError(
+                f"Missing required environment variables: {', '.join(missing)}. "
+                "See .env.example for the required configuration."
+            )
         
         mode = "TESTNET" if testnet else "MAINNET"
         logger.info(f"Initialized Polymarket Client [{mode}] Chain ID: {chain_id}")

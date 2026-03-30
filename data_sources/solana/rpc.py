@@ -289,7 +289,7 @@ class SolanaRPCDataSource:
         try:
             slot = await self.get_slot()
             return slot is not None
-        except:
+        except Exception:
             return False
 
 

@@ -114,7 +114,7 @@ async def test_binance():
         
         try:
             await stream_task
-        except:
+        except Exception:
             pass
         
         if len(prices_received) > 0:

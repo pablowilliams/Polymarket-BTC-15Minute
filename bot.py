@@ -6,6 +6,7 @@ from datetime import datetime, timezone, timedelta
 import math
 from decimal import Decimal
 import time
+from collections import deque
 from dataclasses import dataclass
 from typing import List, Optional, Dict
 import random
@@ -224,9 +225,9 @@ class IntegratedBTCStrategy(Strategy):
         else:
             self.grafana_exporter = None
 
-        # Price history
-        self.price_history = []
+        # Price history (deque auto-bounds and is thread-safe for append/pop)
         self.max_history = 100
+        self.price_history = deque(maxlen=self.max_history)
 
         # Paper trading tracker
         self.paper_trades: List[PaperTrade] = []
@@ -638,14 +639,12 @@ class IntegratedBTCStrategy(Strategy):
             try:
                 bid_decimal = bid.as_decimal()
                 ask_decimal = ask.as_decimal()
-            except:
+            except (AttributeError, ValueError, TypeError):
                 return
 
             # Always store price history
             mid_price = (bid_decimal + ask_decimal) / 2
             self.price_history.append(mid_price)
-            if len(self.price_history) > self.max_history:
-                self.price_history.pop(0)
             
             # Store latest bid/ask for liquidity check before order placement
             self._last_bid_ask = (bid_decimal, ask_decimal)

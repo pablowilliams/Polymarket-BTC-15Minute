@@ -259,7 +259,7 @@ class CoinbaseDataSource:
         try:
             price = await self.get_current_price()
             return price is not None
-        except:
+        except Exception:
             return False
 
 

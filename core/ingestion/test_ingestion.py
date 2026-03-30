@@ -140,7 +140,7 @@ async def test_websocket_manager():
         
         try:
             await stream_task
-        except:
+        except Exception:
             pass
         
         console.print(" [green]✓ Stream worked[/green]")

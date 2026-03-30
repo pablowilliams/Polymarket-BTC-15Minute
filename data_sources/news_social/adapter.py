@@ -219,7 +219,7 @@ class NewsSocialDataSource:
         try:
             sentiment = await self.get_fear_greed_index()
             return sentiment is not None
-        except:
+        except Exception:
             return False
 
 
